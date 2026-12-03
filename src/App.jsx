@@ -288,6 +288,7 @@ export default function App() {
                 <p className="line-text">この診断の続きは、公式LINEでお届けしています。あなたの誕生数の深掘りと、月ごとの数字の波を、無料で受け取れます。</p>
                 <a className="line-btn" href="https://lin.ee/tYqWJEy?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" onClick={() => window.gtag?.("event", "line_link_click", { from: "diagnosis_result" })}>公式LINEで続きを受け取る（無料）</a>
               </div>
+              <a href="https://mosh.jp/services/427389?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" className="course-card primary" onClick={() => window.gtag?.("event", "mosh_link_click", { course_id: "monitor", course_title: "モニター鑑定", course_price: "3,000円" })}><div className="card-top"><div className="card-title">精密鑑定（単発・簡易）</div><div className="card-price">3,000円（通常9,800円）</div></div><div className="card-tag">感想掲載にご協力いただける方限定。内容は通常の精密鑑定とまったく同じです</div><div className="card-arrow">→ モニター鑑定の詳細・お申し込み</div></a>
               <p className="course-section-label">あなたに最適な鑑定プラン</p>
               {result.recommended.map((n, i) => {
                 const c = COURSES[n];
