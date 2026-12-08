@@ -35,14 +35,12 @@ function greetingText(displayName) {
 
 function diagnosisText(displayName) {
   const name = displayName || "あなた";
-  return `診断のご利用ありがとうございます。
-こちらから「疲れの正体」をお届けします。
-
+  return `無料診断「疲れの正体」はこちらから受け取れます。
 ▼ SOUL CODE｜宿命の調律
 魂の設計図を読み解く精密鑑定
 https://soulcode-omega.vercel.app/?openExternalBrowser=1
-
-名前・生年月日・お悩みを入力するだけで、${name}さん専用の設計図が届きます。`;
+名前・生年月日・お悩みを入力するだけで、${name}さん専用の設計図が届きます。
+結果を見て「もっと深く知りたい」と思ったら、メニューの「精密鑑定」も見てみてください。`;
 }
 
 const KYUSEI_TEXT = `九星気学の鑑定を受けてくださり、ありがとうございます。
@@ -97,16 +95,17 @@ function verifySignature(secret, rawBody, signature) {
 // ---- LINE API ----
 
 async function fetchDisplayName(accessToken, userId) {
-  if (!userId) return null;
+  if (!userId) return { name: null, status: null };
   try {
     const resp = await fetch(PROFILE_API_URL + encodeURIComponent(userId), {
       headers: { Authorization: `Bearer ${accessToken}` },
     });
-    if (!resp.ok) return null;
+    if (!resp.ok) return { name: null, status: resp.status };
     const profile = await resp.json();
-    return typeof profile.displayName === "string" && profile.displayName ? profile.displayName : null;
+    const name = typeof profile.displayName === "string" && profile.displayName ? profile.displayName : null;
+    return { name, status: resp.status };
   } catch (e) {
-    return null;
+    return { name: null, status: 0 };
   }
 }
 
@@ -123,9 +122,9 @@ async function sendReply(accessToken, replyToken, text) {
         messages: [{ type: "text", text }],
       }),
     });
-    return resp.ok;
+    return { ok: resp.ok, status: resp.status };
   } catch (e) {
-    return false;
+    return { ok: false, status: 0 };
   }
 }
 
@@ -135,16 +134,16 @@ async function planReply(event, accessToken, greetingEnabled) {
 
   if (event.type === "follow") {
     if (!greetingEnabled) return null;
-    const name = await fetchDisplayName(accessToken, event.source?.userId);
-    return { kind: "greeting", text: greetingText(name) };
+    const prof = await fetchDisplayName(accessToken, event.source?.userId);
+    return { kind: "greeting", text: greetingText(prof.name), profileStatus: prof.status };
   }
 
   if (event.type === "message" && event.message?.type === "text") {
     const text = String(event.message.text ?? "").trim();
     const kind = KEYWORD_KIND.get(text);
     if (kind === "diagnosis") {
-      const name = await fetchDisplayName(accessToken, event.source?.userId);
-      return { kind, text: diagnosisText(name) };
+      const prof = await fetchDisplayName(accessToken, event.source?.userId);
+      return { kind, text: diagnosisText(prof.name), profileStatus: prof.status };
     }
     if (kind === "kyusei") return { kind, text: KYUSEI_TEXT };
     if (kind === "sanmei") return { kind, text: SANMEI_TEXT };
@@ -196,7 +195,10 @@ export default async function handler(req, res) {
     const plan = await planReply(ev, accessToken, greetingEnabled);
     if (plan) {
       entry.reply = plan.kind;
-      entry.replyOk = await sendReply(accessToken, ev.replyToken, plan.text);
+      if (plan.profileStatus !== undefined) entry.profileStatus = plan.profileStatus;
+      const result = await sendReply(accessToken, ev.replyToken, plan.text);
+      entry.replyOk = result.ok;
+      entry.replyStatus = result.status;
     }
     logEvents.push(entry);
   }
