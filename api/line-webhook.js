@@ -9,6 +9,7 @@
 // 2026-12-09 の実機テストで実際に届いた文面を正として差し替えた。
 // [友だちの表示名] はプロフィールAPIで取得した表示名に差し替える（公式の差し込みと同じ挙動）。
 // 環境変数：LINE_CHANNEL_SECRET（署名検証）、LINE_CHANNEL_ACCESS_TOKEN（返信API用）
+// 2026-12-09：表示中の長期トークンが401で通らなかったため再発行したものを使用。
 // Webhook URL：https://soulcode-omega.vercel.app/api/line-webhook
 import crypto from "node:crypto";
 
