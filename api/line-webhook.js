@@ -5,6 +5,8 @@
 //   - あいさつ：follow イベントへの返信（環境変数 LINE_BOT_GREETING=on の時だけ有効。
 //     公式あいさつを切る直前まで有効化しない＝Phase 2の最終段で切り替える）
 // 文面は 2026-12-08 に LINE Official Account Manager の実物から読み取った現行文の再現。
+// ただし無料診断の文面は、読み取り文と実際に発火する文面が異なっていたため、
+// 2026-12-09 の実機テストで実際に届いた文面を正として差し替えた。
 // [友だちの表示名] はプロフィールAPIで取得した表示名に差し替える（公式の差し込みと同じ挙動）。
 // 環境変数：LINE_CHANNEL_SECRET（署名検証）、LINE_CHANNEL_ACCESS_TOKEN（返信API用）
 // Webhook URL：https://soulcode-omega.vercel.app/api/line-webhook
