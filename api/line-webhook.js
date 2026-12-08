@@ -189,7 +189,13 @@ export default async function handler(req, res) {
   }
 
   const events = Array.isArray(body.events) ? body.events : [];
-  const accessToken = process.env.LINE_CHANNEL_ACCESS_TOKEN || null;
+  // 貼り付け時に混入しうる前後の空白・改行・引用符を取り除く（401対策）
+  const rawToken = process.env.LINE_CHANNEL_ACCESS_TOKEN || "";
+  const accessToken = rawToken.trim().replace(/^["']+|["']+$/g, "").trim() || null;
+  const tokenInfo = {
+    tokenLength: accessToken ? accessToken.length : 0,
+    tokenTrimmed: accessToken !== (rawToken || null) && rawToken !== "",
+  };
   const greetingEnabled = process.env.LINE_BOT_GREETING === "on";
 
   const logEvents = [];
@@ -211,6 +217,8 @@ export default async function handler(req, res) {
     webhook: "line",
     receivedAt: new Date().toISOString(),
     eventCount: events.length,
+    tokenLength: tokenInfo.tokenLength,
+    tokenTrimmed: tokenInfo.tokenTrimmed,
     events: logEvents,
   }));
 
