@@ -173,6 +173,9 @@ const STYLE = `
   .sample-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
   .sample-btn { flex: 1; min-width: 200px; text-align: center; border: 1px solid var(--gold); color: var(--gold); padding: 12px 10px; font-size: 12px; letter-spacing: 2px; text-decoration: none; transition: all 0.3s; display: block; }
   .sample-btn:hover { background: var(--gold); color: var(--bg); }
+  .cta-btn { display: block; text-align: center; text-decoration: none; margin-top: 18px; }
+  .alt-link { text-align: center; margin-top: 14px; font-size: 12.5px; letter-spacing: 1px; color: var(--muted); }
+  .alt-link a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
   .reset-btn { background: transparent; border: none; color: #8d8578; font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; cursor: pointer; display: block; width: 100%; text-align: center; margin-top: 32px; transition: color 0.3s; }
   .reset-btn:hover { color: var(--gold); }
   .error { font-size: 10px; letter-spacing: 2px; color: #8a4040; text-align: center; margin-top: 12px; }
@@ -281,31 +284,29 @@ export default function App() {
               <div className="report-box">{result.report}</div>
               <div className="therapist-sig">宿命調律師　まさ</div>
               <div className="bridge-text">
-                {kanjiName}さんの設計図の輪郭は、今お見せした通りです。ただし、これはまだ骨格に過ぎません。本来の鑑定では、カバラ数秘術に心理学・行動科学を融合させた独自の解析により、「なぜ今の状況が起きているか」「どの順番で何を変えるか」「いつが動き時か」を、{kanjiName}さんの現実に即して書面で設計します。以下の中から、今のあなたに最も近いものを選んでください。
+                {kanjiName}さんの設計図の輪郭は、今お見せした通りです。ただし、これはまだ骨格に過ぎません。あなたの性質と環境の「ズレ」がどこにあるのかを、生年月日だけで読み解く鑑定文をご用意しています。まずはこちらで、ご自身の鑑定文を受け取ってください。
               </div>
               <div className="rule" />
-              <div className="line-box">
-                <p className="line-text">この診断の続きは、公式LINEでお届けしています。あなたの誕生数の深掘りと、月ごとの数字の波を、無料で受け取れます。</p>
-                <a className="line-btn" href="https://lin.ee/tYqWJEy?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" onClick={() => window.gtag?.("event", "line_link_click", { from: "diagnosis_result" })}>公式LINEで続きを受け取る（無料）</a>
-              </div>
-              <a href="https://mosh.jp/services/427389?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" className="course-card primary" onClick={() => window.gtag?.("event", "mosh_link_click", { course_id: "monitor", course_title: "モニター鑑定", course_price: "3,000円" })}><div className="card-top"><div className="card-title">精密鑑定（単発・簡易）</div><div className="card-price">3,000円（通常9,800円）</div></div><div className="card-tag">感想掲載にご協力いただける方限定。内容は通常の精密鑑定とまったく同じです</div><div className="card-arrow">→ モニター鑑定の詳細・お申し込み</div></a>
-              <p className="course-section-label">あなたに最適な鑑定プラン</p>
-              {result.recommended.map((n, i) => {
-                const c = COURSES[n];
-                return <a key={n} href={MOSH_URLS[n]} target="_blank" rel="noopener noreferrer" className={`course-card ${i === 0 ? "primary" : ""}`} onClick={() => window.gtag?.("event", "mosh_link_click", { course_id: n, course_title: c.title, course_price: c.price, is_primary: i === 0 })}><div className="card-top"><div className="card-title">{c.title}</div><div className="card-price">{c.price}</div></div><div className="card-tag">{c.tag}</div><div className="card-arrow">→ 詳細・お申し込み</div></a>;
-              })}
               <div className="sample-box">
-                <p className="sample-title">¥500鑑定では、こんな鑑定文が届きます</p>
-                <p className="sample-note">九星気学かんたん鑑定のサンプル結果です。サンプル用の生年月日で実際に生成した鑑定文の実物で、個人情報は含まれていません（末尾のご案内文は省略しています）。ご購入いただくと、あなたの生年月日で同じ形式の鑑定文が届きます。</p>
+                <p className="sample-title">あなたの¥500鑑定（自動鑑定）</p>
+                <p className="sample-note">生年月日だけで読み解く鑑定文を、自動でお届けします。下のサンプルは九星気学かんたん鑑定のサンプル結果で、サンプル用の生年月日で実際に生成した鑑定文の実物です（個人情報は含まれていません。末尾のご案内文は省略しています）。ご購入いただくと、あなたの生年月日で同じ形式の鑑定文が届きます。</p>
                 <details className="sample-details">
                   <summary>サンプル結果を読む（1990年1月15日生まれ・九星気学）</summary>
                   <div className="sample-body">{SAMPLE_KYUSEI_TEXT}</div>
                 </details>
-                <div className="sample-links">
-                  <a className="sample-btn" href="https://mosh.jp/services/432861" target="_blank" rel="noopener noreferrer" onClick={() => window.gtag?.("event", "mosh_link_click", { course_id: "kyusei500", course_title: "九星気学かんたん鑑定", course_price: 500, is_primary: false })}>九星気学 ¥500鑑定を見る</a>
-                  <a className="sample-btn" href="https://mosh.jp/services/432862" target="_blank" rel="noopener noreferrer" onClick={() => window.gtag?.("event", "mosh_link_click", { course_id: "sanmei500", course_title: "算命学かんたん鑑定", course_price: 500, is_primary: false })}>算命学 ¥500鑑定を見る</a>
-                </div>
+                <a className="btn cta-btn" href="https://mosh.jp/services/432861?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" onClick={() => window.gtag?.("event", "mosh_link_click", { course_id: "kyusei500", course_title: "九星気学かんたん鑑定", course_price: 500, is_primary: true })}>九星気学 ¥500鑑定を受け取る</a>
+                <p className="alt-link">算命学で読みたい方は <a href="https://mosh.jp/services/432862?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" onClick={() => window.gtag?.("event", "mosh_link_click", { course_id: "sanmei500", course_title: "算命学かんたん鑑定", course_price: 500, is_primary: false })}>算命学 ¥500鑑定</a> からどうぞ。</p>
               </div>
+              <div className="line-box">
+                <p className="line-text">この診断の「続きの読み解き」は、公式LINEで無料でお届けしています。あなたの誕生数の深掘りと、月ごとの数字の波をお届けします。</p>
+                <a className="line-btn" href="https://lin.ee/tYqWJEy?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" onClick={() => window.gtag?.("event", "line_link_click", { from: "diagnosis_result" })}>公式LINEで続きを受け取る（無料）</a>
+              </div>
+              <a href="https://mosh.jp/services/427389?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" className="course-card" onClick={() => window.gtag?.("event", "mosh_link_click", { course_id: "monitor", course_title: "モニター鑑定", course_price: "3,000円" })}><div className="card-top"><div className="card-title">精密鑑定（単発・簡易）</div><div className="card-price">3,000円（通常9,800円）</div></div><div className="card-tag">感想掲載にご協力いただける方限定。内容は通常の精密鑑定とまったく同じです</div><div className="card-arrow">→ モニター鑑定の詳細・お申し込み</div></a>
+              <p className="course-section-label">あなたに最適な鑑定プラン</p>
+              {result.recommended.map((n, i) => {
+                const c = COURSES[n];
+                return <a key={n} href={MOSH_URLS[n]} target="_blank" rel="noopener noreferrer" className="course-card" onClick={() => window.gtag?.("event", "mosh_link_click", { course_id: n, course_title: c.title, course_price: c.price, is_primary: i === 0 })}><div className="card-top"><div className="card-title">{c.title}</div><div className="card-price">{c.price}</div></div><div className="card-tag">{c.tag}</div><div className="card-arrow">→ 詳細・お申し込み</div></a>;
+              })}
               <button className="reset-btn" onClick={reset}>← 別の診断をする</button>
             </div>
           )}
